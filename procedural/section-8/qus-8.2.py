@@ -1,0 +1,12 @@
+num_list = [1,2,3,4,5]
+print(num_list)
+num_list.append(6)
+print(num_list)
+num_list.insert(1,2.4)
+print(num_list)
+num_list.remove(4)
+print(num_list)
+num_list.pop()
+print(num_list)
+num_list.sort(reverse = True)
+print(num_list)
