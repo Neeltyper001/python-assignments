@@ -1,6 +1,0 @@
-print("Understand the key underline for projects")
-print("Resolve doubts before coding")
-print("Planning Phase")
-print("Designing Phase")
-print("Coding Phase")
-print("Testing and monitoring")
