@@ -16,10 +16,10 @@
     </header>
     <br>
     <main>
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
         {% block content %}
-            {% for category, message in get_flashed_messages(with_categories=true) %}
-                <p class="flash {{ category }}">{{ message }}</p>
-            {% endfor %}
         {% endblock %}
     </main>
     <br>

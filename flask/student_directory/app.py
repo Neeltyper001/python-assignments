@@ -1,4 +1,4 @@
-from flask import Flask, redirect, url_for, request, jsonify, render_template, flash, json
+from flask import Flask, redirect, url_for, request, jsonify, render_template, flash, json, abort
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "FLASH_KEY"
@@ -20,11 +20,11 @@ def home():
 # per student page
 @app.get("/student/<int:s_id>")
 def student(s_id):
+    print(type(s_id))
     for student in student_db:
         if student.get("s_id") == s_id:
-            return render_template("student.html", student_detail=student)
-    
-    return render_template("student.html", student_detail=None)
+            return render_template("student.html", student_detail=student)    
+    abort(404)
 
 # Add new student page
 ''' This contains form '''
@@ -34,6 +34,11 @@ def new_student():
         student_data = request.form
         name = student_data.get("name")
         course = student_data.get("course")
+
+        if name.strip() == "" and course.strip() == "":
+            flash(f"Invalid Entries","error")
+            return redirect(url_for("new_student"))
+
         student_db.append({"s_id": len(student_db) + 1, "name": name, "course": course})
         flash(f"Added {name}","success")
         return redirect(url_for("home"))
@@ -44,10 +49,12 @@ def new_student():
 ''' Retrieves all students in JSON format '''
 @app.get("/api/students")
 def students():
-    return jsonfiy(student_db)
+    return jsonify(student_db)
 
 # Error handler
-
+@app.errorhandler(404)
+def handle_error(err):
+    return render_template("404.html")
 
 if __name__ == "__main__":    
     app.run(debug=True)
