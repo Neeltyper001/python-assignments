@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}
+home
+{% endblock %}
+
+{% block content %}
+    <table border="2">
+        <thead>
+            <tr>
+                <th>S.Id</th>
+                <th>Name</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in student_db %}
+                <tr>
+                    <td>
+                        <a href="{{url_for('student', s_id=student.s_id)}}">{{student.s_id}}</a>
+                    </td>
+                    <td>{{student.name}}</td>
+                    <td>{{student.course}}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

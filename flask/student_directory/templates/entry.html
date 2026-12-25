@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}
+New Student
+{% endblock %}
+
+{% block content %}    
+    <form method="post" action="{{url_for('new_student')}}">
+        <label  for="name">Name</label>
+        <input name="name" type="text">
+        <label  for="course">Course</label>
+        <input name="course" type="text">
+        <button type="submit">Submit</button>
+    </form>   
+{% endblock %}

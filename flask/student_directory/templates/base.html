@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Students {% endblock%}</title>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Student DB</h1>
+        <nav>
+            <a href="/"><b>Home</b></a>
+            <a href="/api/students"><b>/ Students</b></a>        
+            <a href="/entry"><b>/ Entry</b></a>        
+        </nav>
+    </header>
+    <br>
+    <main>
+        {% block content %}
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+                <p class="flash {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endblock %}
+    </main>
+    <br>
+    <footer>
+        <strong>Students copyright @ 2026</strong>
+    </footer>
+</body>
+</html>

@@ -2,3 +2,9 @@ rough.py
 __pycache__/
 *.pdf
 *.txt
+!requirements.txt
+.venv/
+.env
+instance/
+*.db
+.pytest_cache/

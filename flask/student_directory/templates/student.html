@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Detail
+{% endblock %}
+
+{% block content %}
+    {% if student_detail is none %}
+      <p>Student Not Found !</p>
+    {% else %}
+        <h1>{{student_detail.name}}</h1>
+        <p>{{student_detail.s_id}}</p>
+        <p>{{student_detail.course}}</p>
+    {% endif %}
+{% endblock %}
